@@ -1,0 +1,273 @@
+{
+  "analysis": {
+    "audit_type": "missingness_group_and_split_leakage",
+    "automatic_imputation_or_deletion": false,
+    "leakage_audit": {
+      "entity_tokens_in_multiple_splits": 0,
+      "group_tokens_in_multiple_splits": 0,
+      "identical_row_hashes_in_multiple_splits": 0,
+      "overlapping_split_time_interval_pairs": 0,
+      "rows_with_missing_split": 0,
+      "scope_warning": "No finding is not proof of no leakage, especially for truncated scans or unprovided entity/group/time roles.",
+      "status": "not_assessed_without_split_column",
+      "tracking_truncated": false,
+      "unparseable_nonmissing_time_values": 0
+    },
+    "maximum_group_missingness_gaps": [
+      {
+        "column_id": "column_750e5fe5f7fc8c6d",
+        "maximum_group_missingness_gap": 0.0
+      },
+      {
+        "column_id": "column_113dcf0dbd9ab4ea",
+        "maximum_group_missingness_gap": 0.0
+      },
+      {
+        "column_id": "column_3aa15b05296af98b",
+        "maximum_group_missingness_gap": 0.0
+      },
+      {
+        "column_id": "column_5fbe6ee09bd7cf35",
+        "maximum_group_missingness_gap": 1.0
+      },
+      {
+        "column_id": "column_9fdce6dfc817e84d",
+        "maximum_group_missingness_gap": 1.0
+      },
+      {
+        "column_id": "column_91f15446d3fdea9c",
+        "maximum_group_missingness_gap": 0.0
+      },
+      {
+        "column_id": "column_b25af06af934389b",
+        "maximum_group_missingness_gap": 0.0
+      },
+      {
+        "column_id": "column_8ea234a344ff635a",
+        "maximum_group_missingness_gap": 0.0
+      },
+      {
+        "column_id": "column_1427292c9dcd0ce5",
+        "maximum_group_missingness_gap": 0.0
+      },
+      {
+        "column_id": "column_643982eaf96ad9af",
+        "maximum_group_missingness_gap": 0.0
+      },
+      {
+        "column_id": "column_8ee1bc533dbf4d32",
+        "maximum_group_missingness_gap": 0.0
+      }
+    ],
+    "missing_code_policy": {
+      "additional_token_count": 0,
+      "empty_or_whitespace_is_missing": true,
+      "tokens_are_not_emitted": true
+    },
+    "missingness_by_group": [
+      {
+        "column_missingness": [
+          {
+            "column_id": "column_750e5fe5f7fc8c6d",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_113dcf0dbd9ab4ea",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_3aa15b05296af98b",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_5fbe6ee09bd7cf35",
+            "missing_count": 10272,
+            "missing_fraction": 1.0
+          },
+          {
+            "column_id": "column_9fdce6dfc817e84d",
+            "missing_count": 10272,
+            "missing_fraction": 1.0
+          },
+          {
+            "column_id": "column_91f15446d3fdea9c",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_b25af06af934389b",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_8ea234a344ff635a",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_1427292c9dcd0ce5",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_643982eaf96ad9af",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_8ee1bc533dbf4d32",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          }
+        ],
+        "group_token": "group_14404cd6243f68e1",
+        "row_count": 10272
+      },
+      {
+        "column_missingness": [
+          {
+            "column_id": "column_750e5fe5f7fc8c6d",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_113dcf0dbd9ab4ea",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_3aa15b05296af98b",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_5fbe6ee09bd7cf35",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_9fdce6dfc817e84d",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_91f15446d3fdea9c",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_b25af06af934389b",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_8ea234a344ff635a",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_1427292c9dcd0ce5",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_643982eaf96ad9af",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          },
+          {
+            "column_id": "column_8ee1bc533dbf4d32",
+            "missing_count": 0,
+            "missing_fraction": 0.0
+          }
+        ],
+        "group_token": "group_e2cc53af53369b42",
+        "row_count": 89728
+      }
+    ],
+    "missingness_by_split": [],
+    "overall_missingness": [
+      {
+        "column_id": "column_750e5fe5f7fc8c6d",
+        "missing_count": 0,
+        "missing_fraction": 0.0
+      },
+      {
+        "column_id": "column_113dcf0dbd9ab4ea",
+        "missing_count": 0,
+        "missing_fraction": 0.0
+      },
+      {
+        "column_id": "column_3aa15b05296af98b",
+        "missing_count": 0,
+        "missing_fraction": 0.0
+      },
+      {
+        "column_id": "column_5fbe6ee09bd7cf35",
+        "missing_count": 10272,
+        "missing_fraction": 0.10272
+      },
+      {
+        "column_id": "column_9fdce6dfc817e84d",
+        "missing_count": 10272,
+        "missing_fraction": 0.10272
+      },
+      {
+        "column_id": "column_91f15446d3fdea9c",
+        "missing_count": 0,
+        "missing_fraction": 0.0
+      },
+      {
+        "column_id": "column_b25af06af934389b",
+        "missing_count": 0,
+        "missing_fraction": 0.0
+      },
+      {
+        "column_id": "column_8ea234a344ff635a",
+        "missing_count": 0,
+        "missing_fraction": 0.0
+      },
+      {
+        "column_id": "column_1427292c9dcd0ce5",
+        "missing_count": 0,
+        "missing_fraction": 0.0
+      },
+      {
+        "column_id": "column_643982eaf96ad9af",
+        "missing_count": 0,
+        "missing_fraction": 0.0
+      },
+      {
+        "column_id": "column_8ee1bc533dbf4d32",
+        "missing_count": 0,
+        "missing_fraction": 0.0
+      }
+    ],
+    "raw_values_emitted": false,
+    "row_limit_reached": true,
+    "rows_scanned": 100000
+  },
+  "capability": {
+    "dependency": "Python standard library",
+    "depth": "bounded schema, aggregate profile, missingness, and sensitivity audit",
+    "format": "CSV",
+    "reference": "references/general_scientific_formats.md",
+    "suffix": ".csv",
+    "tier": "automated_core"
+  },
+  "interpretation": {
+    "domain_design_review_required": true,
+    "no_overlap_found_is_not_proof_of_independence": true,
+    "potential_overlap_is_not_proof_of_model_leakage": true
+  },
+  "schema_version": "1.1",
+  "security": {
+    "embedded_instructions_followed": false,
+    "file_text_is_untrusted_data": true,
+    "local_only": true,
+    "raw_values_paths_and_entity_ids_emitted": false
+  }
+}

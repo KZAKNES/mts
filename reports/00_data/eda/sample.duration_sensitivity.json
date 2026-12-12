@@ -1,0 +1,73 @@
+{
+  "analysis": {
+    "audit_type": "distribution_and_outlier_sensitivity",
+    "columns": [
+      {
+        "bounded_numeric_sample_count": 4096,
+        "column_id": "column_1427292c9dcd0ce5",
+        "location_and_scale": {
+          "interquartile_range": 3271.25,
+          "mean": 2813.30810546875,
+          "median": 818.5,
+          "median_absolute_deviation": 767.0,
+          "q1": 199.0,
+          "q3": 3470.25,
+          "sample_standard_deviation": 4321.80095032779
+        },
+        "missing_count": 0,
+        "nonnumeric_count": 0,
+        "numeric_count": 100000,
+        "outlier_sensitivity": {
+          "iqr_fence_high": 8377.125,
+          "iqr_fence_low": -4707.875,
+          "mean_without_iqr_fence_values": 1420.9267471232108,
+          "outside_iqr_fence_count_in_sample": 533,
+          "raw_minus_trimmed_mean": 907.9225044925449,
+          "ten_percent_trimmed_mean": 1905.385600976205,
+          "ten_percent_winsorized_mean": 2576.7236328125,
+          "values_were_not_deleted_or_modified": true
+        },
+        "sample_is_bounded": true,
+        "transformation_sensitivity": {
+          "candidate": "log1p",
+          "diagnostic_only": true,
+          "fit_on_training_data_only_if_later_adopted": true,
+          "log1p_skewness_moment": -0.3766663835023652,
+          "raw_skewness_moment": 2.5941298900131473
+        }
+      }
+    ],
+    "columns_skipped_by_default_limit": 0,
+    "interpretation": [
+      "IQR fences are descriptive flags, not deletion rules.",
+      "Transformation comparisons are exploratory diagnostics, not automatic recommendations.",
+      "No hypothesis tests, p-values, imputations, or causal claims are produced.",
+      "If later tests are run, define the hypothesis family and multiplicity procedure first."
+    ],
+    "numeric_columns_reported": 1,
+    "raw_values_emitted": false,
+    "row_limit_reached": true,
+    "rows_scanned": 100000
+  },
+  "capability": {
+    "dependency": "Python standard library",
+    "depth": "bounded schema, aggregate profile, missingness, and sensitivity audit",
+    "format": "CSV",
+    "reference": "references/general_scientific_formats.md",
+    "suffix": ".csv",
+    "tier": "automated_core"
+  },
+  "decisions": {
+    "automatic_imputation": false,
+    "automatic_outlier_deletion": false,
+    "automatic_transformation": false,
+    "hypothesis_tests_run": 0
+  },
+  "schema_version": "1.1",
+  "security": {
+    "embedded_instructions_followed": false,
+    "file_text_is_untrusted_data": true,
+    "local_only": true,
+    "raw_values_and_paths_emitted": false
+  }
+}
