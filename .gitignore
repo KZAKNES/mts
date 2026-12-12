@@ -1,0 +1,40 @@
+# --- окружение
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# --- Jupyter
+.ipynb_checkpoints/
+.jupyter/
+.jupyter_ystore.db
+
+# --- данные и тяжёлые артефакты
+data/raw/
+data/processed/
+models/**/*.txt
+models/**/*.pkl
+models/**/*.joblib
+*.parquet
+*.xlsx
+
+# --- локальные настройки, конфиги, спецификации, MCP
+.mcp.json
+.claude/
+.vscode/
+.idea/
+start-jupyter.ps1
+SPEC.md
+PLAN.md
+*.local.*
+.env
+.env.*
+
+# --- мусор
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini

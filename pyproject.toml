@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mts"
+version = "0.1.0"
+description = "MTS hackathon: user sessions on base stations"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas",
+    "numpy",
+    "pyarrow",
+    "python-calamine",
+    "scikit-learn",
+    "lightgbm",
+    "shap",
+    "matplotlib",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
