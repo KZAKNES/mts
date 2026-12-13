@@ -6,10 +6,11 @@
 
 ```
 data/raw/            исходные xlsx (не в git)
-data/processed/      parquet после подготовки (не в git)
-src/mts/             пакет: config, io, geo, pit, features/, t1_session/, t2…t5/
+data/processed/      parquet/csv после подготовки (не в git)
+src/mts/             пакет: config, io, geo, pit, features/, t1_session/, t2_load/, t3…t5/
 notebooks/00_data/   подготовка данных и EDA
 notebooks/t1_session/  задача 1: длительность сессии и следующая вышка
+notebooks/t2_load/     задача 2: оценка загруженности вышки
 reports/, models/    результаты по задачам (бинарники моделей не в git)
 ```
 
@@ -31,7 +32,13 @@ uv pip install --python .\.venv\Scripts\python.exe -r requirements.txt -e .
 # задача 1 (~1,5 ч)
 .\.venv\Scripts\jupyter-nbconvert.exe --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks\t1_session\01_duration.ipynb
 .\.venv\Scripts\jupyter-nbconvert.exe --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks\t1_session\02_next_tower.ipynb
+
+# задача 2 (~12 мин; свои данные собирает сама, 00_data не нужен)
+.\.venv\Scripts\jupyter-nbconvert.exe --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks\t2_load\01_load_panel.ipynb
+.\.venv\Scripts\jupyter-nbconvert.exe --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks\t2_load\02_load_model.ipynb
 ```
+
+Задача 2 без ноутбуков (только обучение и метрики): `.\.venv\Scripts\python.exe -m mts.t2_load --raw data/raw --proc data/processed --out reports/t2_load`.
 
 ## Задача 1: длительность сессии и следующая вышка
 
@@ -43,3 +50,17 @@ uv pip install --python .\.venv\Scripts\python.exe -r requirements.txt -e .
 | 1.2 Следующая вышка, Acc@1 (смена вышки) | 0,354 | **0,410** |
 
 Подробно — [reports/t1_session/summary.md](reports/t1_session/summary.md).
+
+## Задача 2: оценка загруженности вышки
+
+Загрузка вышки в час = среднее число одновременно подключённых пользователей (пользователь-часы за час). Модель по данным до часа *t−1* прогнозирует загрузку в час *t*, переводит её в индекс (прогноз / ёмкость вышки; ёмкость = P90 на train, не меньше 1) и в уровень low / medium / high / overload. Записи без координат (10,3 %) не учитываются; вышки: top-600 по загрузке на train. Разбиение и защита от утечек те же, что в задаче 1; тест на утечки — в `02_load_model.ipynb`.
+
+| Метод (test, ноябрь) | MAE | R² |
+|---|---|---|
+| **Модель (HistGradientBoosting)** | **0,352** | **0,667** |
+| Прошлый час | 0,367 | 0,584 |
+| Среднее за 24 ч | 0,568 | 0,287 |
+| Среднее вышка × день × час | 0,620 | 0,208 |
+| Тот же час неделю назад | 0,678 | −0,178 |
+
+Подробно — `notebooks/t2_load/`, `reports/t2_load/metrics.json`.
