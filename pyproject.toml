@@ -14,6 +14,7 @@ dependencies = [
     "python-calamine",
     "scikit-learn",
     "lightgbm",
+    "catboost",
     "shap",
     "matplotlib",
 ]

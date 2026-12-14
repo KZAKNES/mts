@@ -157,3 +157,4 @@ wcwidth==0.9.6
 webcolors==25.10.0
 websocket-client==1.9.2
 websockets==17.4
+catboost==1.2.8
