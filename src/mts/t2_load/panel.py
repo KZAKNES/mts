@@ -97,12 +97,12 @@ def hourly_panel(S: pd.DataFrame) -> pd.DataFrame:
 
 
 def build(raw_dir, out_dir):
-    """Полный шаг подготовки. Пишет hourly_load.csv.gz, towers.csv, clean_log.csv в out_dir."""
+    """Полный шаг подготовки. Пишет hourly_load.csv.gz, towers.csv, hourly_load_log.csv в out_dir."""
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     df, log = load_records(raw_dir)
     S, towers = make_sessions(df)
     P = hourly_panel(S)
-    P.to_csv(out / "hourly_load.csv.gz", index=False); towers.to_csv(out / "towers.csv", index=False); log.to_csv(out / "clean_log.csv", index=False)
+    P.to_csv(out / "hourly_load.csv.gz", index=False); towers.to_csv(out / "towers.csv", index=False); log.to_csv(out / "hourly_load_log.csv", index=False)
     stats = {"records_clean": len(df), "no_coords_share": float(df.lat.isna().mean()), "sessions": len(S), "towers": len(towers), "tower_hours": len(P)}
     return P, towers, log, stats
 

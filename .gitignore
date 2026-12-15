@@ -46,3 +46,7 @@ desktop.ini
 artifacts/
 
 reports/t3_clustering/user_clusters.csv
+
+# тяжёлые выгрузки задач (пересоздаются ноутбуками)
+*.joblib
+*.csv.gz
