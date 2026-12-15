@@ -44,3 +44,5 @@ desktop.ini
 
 # T5 local outputs
 artifacts/
+
+reports/t3_clustering/user_clusters.csv
