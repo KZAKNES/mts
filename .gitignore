@@ -41,3 +41,6 @@ desktop.ini
 
 # --- архивы
 *.zip
+
+# T5 local outputs
+artifacts/
