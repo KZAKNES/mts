@@ -11,6 +11,7 @@ src/mts/             пакет: config, io, geo, pit, features/, t1_session/, t
 notebooks/00_data/   подготовка данных и EDA
 notebooks/t1_session/  задача 1: длительность сессии и следующая вышка
 notebooks/t2_load/     задача 2: оценка загруженности вышки
+notebooks/t4_anomalies/ задача 4: аномалии переходов между координатами
 reports/, models/    результаты по задачам (бинарники моделей не в git)
 ```
 
@@ -64,3 +65,13 @@ uv pip install --python .\.venv\Scripts\python.exe -r requirements.txt -e .
 | Тот же час неделю назад | 0,678 | −0,178 |
 
 Подробно — `notebooks/t2_load/`, `reports/t2_load/metrics.json`.
+
+## Задача 4. Аномалии переходов между координатами
+
+[Ноутбук исследования](notebooks/t4_anomalies/01_movement_anomalies.ipynb) содержит предобработку исходных Excel, сравнение K-Means и DBSCAN до и после поправки на паузу, кластерную псевдоразметку и прогноз следующего сигнала с Random Forest. Графики, метрики и ограничения приведены в ячейках.
+
+Для запуска нужны те же 12 Excel в `data/raw` и установленный пакет MTS. Предварительный запуск задачи 1 не требуется. Ноутбук сохраняет промежуточные таблицы в `data/processed/t4_anomalies`.
+
+```powershell
+.\.venv\Scripts\jupyter-nbconvert.exe --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks\t4_anomalies\01_movement_anomalies.ipynb
+```
